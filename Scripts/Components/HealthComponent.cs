@@ -9,6 +9,7 @@ public partial class HealthComponent : Node3D
 	private int health;
 	private int max_Health = 100;
 	public int Health => health;
+	public int MaxHealth => max_Health;
 	public override void _Ready()
 	{
 		Hud = GetParent().GetNode<HudComponent>("HudComponent");
@@ -19,7 +20,7 @@ public partial class HealthComponent : Node3D
 	public void TakeDamage(int Attack)
 	{
 		health -= Attack;
-
+		Hud.UpdateHealthUI();
 
 		if(health <= 0)
 		{

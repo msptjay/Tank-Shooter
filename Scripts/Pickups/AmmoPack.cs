@@ -24,7 +24,7 @@ public partial class AmmoPack: Area3D
 			pickup = player.GetNode<PickupManager>("PickupManager");
 			pickup.Pickup(this);
 			GD.Print("Picked up pickup!");
-			QueueFree();
+			
 		}
 		
 	}

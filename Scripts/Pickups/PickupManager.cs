@@ -46,10 +46,15 @@ public partial class PickupManager : Node
         // Health pickup
         if (body is HealthPack)
         {
+            if (healthComponent.Health >= healthComponent.MaxHealth)
+            {
+                GD.Print("Health is already full!");
+                return;
+            }
             healthComponent.HealthIncrease(25);
 			hud.UpdateHealthUI();
 			body.QueueFree();
-				return;
+			return;
         }
 
         // Pistol pickup
