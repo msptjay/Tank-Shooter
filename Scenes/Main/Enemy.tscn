@@ -1,16 +1,20 @@
-[gd_scene format=3 uid="uid://dpoexkc38xowr"]
+[gd_scene format=3 uid="uid://bnegvn545bvye"]
 
-[ext_resource type="Script" uid="uid://b6c3gj420jie5" path="res://Scripts/Nodes/Enemy.cs" id="1_hghv2"]
+[ext_resource type="Script" uid="uid://b6c3gj420jie5" path="res://Scripts/Nodes/Enemy.cs" id="1_ldkqf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fn5od"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqav"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyqiw"]
+albedo_color = Color(1, 0, 0.039215688, 1)
+
 [node name="Enemy" type="CharacterBody3D" unique_id=546780480]
-script = ExtResource("1_hghv2")
+script = ExtResource("1_ldkqf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=208472553]
 shape = SubResource("CapsuleShape3D_fn5od")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=778162078]
 mesh = SubResource("CapsuleMesh_rpqav")
+surface_material_override/0 = SubResource("StandardMaterial3D_kyqiw")

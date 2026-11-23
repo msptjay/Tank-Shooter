@@ -7,9 +7,6 @@ public partial class WeaponManager : Node
 	private WeaponType _CurrentWeaponType = WeaponType.Unarmed;
 	private PickupManager pickupManager;
 	
-	 [ExportGroup("Weapon Nodes")]
-    [Export] private PackedScene bulletScene;
-    // [Export] private Marker3D muzzle;
 	
 	[ExportGroup("Weapon Data")]
 	[Export] private WeaponData pistolData;
@@ -26,8 +23,11 @@ public partial class WeaponManager : Node
 	public float ShootTimer => currentWeapon?.ShootTimer ?? 0f;
 	private bool hasPistol = false;
 	private bool hasMachineGun = false;
-	private PackedScene pistolScene;
-	private PackedScene machineGunScene;
+	 [ExportGroup("Weapon Nodes")]
+    [Export] private PackedScene bulletScene;
+    // [Export] private Marker3D muzzle;
+	[Export]private PackedScene pistolScene;
+	[Export] private PackedScene machineGunScene;
 	private Player player;
 	private Node3D pistolModel;
 	private Node3D machineGunModel;
@@ -56,7 +56,6 @@ public override void _Ready()
 
         if (Muzzle == null)
             GD.PrintErr("Muzzle is not assigned!");
-		// currentWeapon = weaponData;
 		
 		bulletScene = GD.Load<PackedScene>("res://Scenes/Weapons/Bullet.tscn");
 		pistolScene = GD.Load<PackedScene>("res://Scenes/Weapons/Pistol.tscn");
@@ -101,7 +100,7 @@ public void SpawnPistol()
 
 		GD.Print("Pistol model spawned!");
 	}
-	public void SpawnMachineGun()
+public void SpawnMachineGun()
 	{
 		if (machineGunScene == null)
 		{
@@ -161,7 +160,6 @@ public bool PickupMachineGun()
 		GD.Print("Machine gun picked up!");
 		return true;
 		}
-
 private void UpdateCurrentWeapon()
 	{
 		if(pistolModel != null && _CurrentWeaponType != WeaponType.Pistol)
@@ -257,8 +255,6 @@ private bool SpawnBullet()
 	}
 	
 
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 public override void _Process(double delta)
 	{
 
@@ -289,7 +285,5 @@ public override void _Process(double delta)
 		UpdateCurrentWeapon();
 		}
 	}
-	
-
 	
 }

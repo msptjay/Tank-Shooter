@@ -11,7 +11,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqav"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyqiw"]
-albedo_color = Color(1, 0.05882353, 0.14901961, 1)
+albedo_color = Color(0.2901961, 1, 0.039215688, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=546780480]
 script = ExtResource("1_hr86y")
@@ -26,7 +26,7 @@ script = ExtResource("3_nn08x")
 script = ExtResource("4_5ixxa")
 
 [node name="GunSpawnOrigin" type="Node3D" parent="." unique_id=163596657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69832695, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69832695, 0, -0.80027497)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="GunSpawnOrigin" unique_id=1406981476]
 

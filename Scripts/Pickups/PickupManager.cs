@@ -36,10 +36,8 @@ public partial class PickupManager : Node
                 GD.Print("Pick up a weapon first!");
                 return;
             }
-
             weaponManager.AddAmmo(10);
             hud.UpdateAmmoUI();
-
             GD.Print("Picked up 10 ammo!");
             body.QueueFree();
             return;
@@ -50,7 +48,6 @@ public partial class PickupManager : Node
         {
             healthComponent.HealthIncrease(25);
 			hud.UpdateHealthUI();
-
 			body.QueueFree();
 				return;
         }
@@ -64,14 +61,12 @@ public partial class PickupManager : Node
 				hud.UpdateAmmoUI();
 				body.QueueFree();
 			}
-
-    	return;
+    	    return;
 		}
-
-        // Machine gun pickup
+       
         if (body is MachineGunPack)
         {
-            if (weaponManager.PickupMachineGun())
+            if (!weaponManager.PickupMachineGun())
             {
                 weaponManager.SpawnMachineGun();
                 hud.UpdateAmmoUI();

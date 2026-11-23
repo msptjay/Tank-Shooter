@@ -49,10 +49,6 @@ public partial class Player : CharacterBody3D
 	[Export]private bool _Flipped = false;
 
 
-	
-
-	private int Score = 0;
-
 	public Marker3D gunSpawnPOS;
 	
 	
