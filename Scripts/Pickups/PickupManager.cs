@@ -71,7 +71,7 @@ public partial class PickupManager : Node
        
         if (body is MachineGunPack)
         {
-            if (!weaponManager.PickupMachineGun())
+            if (weaponManager.PickupMachineGun())
             {
                 weaponManager.SpawnMachineGun();
                 hud.UpdateAmmoUI();

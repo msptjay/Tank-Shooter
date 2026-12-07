@@ -87,8 +87,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.61267, -0.850484, -6.385845
 [node name="PistolPack" parent="StaticBody3D" unique_id=626678748 instance=ExtResource("4_3dryh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21776485, -1.055999, -7.2333837)
 
-[node name="PistolPack" parent="." unique_id=1883721888 instance=ExtResource("5_ne6wh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.162335, 1.4065006, -8.468329)
+[node name="PistolPack2" parent="StaticBody3D" unique_id=1883721888 instance=ExtResource("5_ne6wh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.958435, -0.7599945, -8.468329)
 
 [node name="Enemy" parent="." unique_id=956757650 instance=ExtResource("5_8kn8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.121229, 2.2667859, -15.740736)

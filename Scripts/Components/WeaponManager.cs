@@ -77,6 +77,7 @@ public void SpawnPistol()
 			GD.PrintErr("Player or WeaponManager is missing!");
 			return;
 		}
+		
 
 		pistolModel = pistolScene.Instantiate<Node3D>();
 
@@ -132,7 +133,7 @@ public void SpawnMachineGun()
 		}
 
 		machineGunMuzzle = muzzle;
-		// muzzle = Muzzle;
+		//muzzle = Muzzle;
 
 		GD.Print("Machine gun model spawned!");
 	}
