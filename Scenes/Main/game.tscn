@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cwali74ra3pai" path="res://Scenes/Pickups/AmmoPack.tscn" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bsvjgi5ihcdw3" path="res://Scenes/Pickups/HealthPack.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://c4qnn30lqurqt" path="res://Scenes/Pickups/PistolPack.tscn" id="4_3dryh"]
-[ext_resource type="PackedScene" uid="uid://bnegvn545bvye" path="res://Scenes/Main/Enemy.tscn" id="5_8kn8o"]
+[ext_resource type="PackedScene" uid="uid://bnegvn545bvye" path="res://Scenes/Main/Enemy_Average.tscn" id="5_8kn8o"]
 [ext_resource type="PackedScene" uid="uid://w6ut08wlvu02" path="res://Scenes/Pickups/MachineGunPack.tscn" id="5_ne6wh"]
+[ext_resource type="PackedScene" uid="uid://b8ae2g7ufttia" path="res://Scenes/Main/Enemy_Fat.tscn" id="6_t5uux"]
+[ext_resource type="Script" uid="uid://b6c3gj420jie5" path="res://Scripts/Nodes/Enemy.cs" id="8_60bkr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_26iok"]
 
@@ -90,5 +92,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21776485, -1.055999, -7.23
 [node name="PistolPack2" parent="StaticBody3D" unique_id=1883721888 instance=ExtResource("5_ne6wh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.958435, -0.7599945, -8.468329)
 
+[node name="Enemy_fat" parent="." unique_id=402685248 instance=ExtResource("6_t5uux")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.398715, 2.2667859, -17.300247)
+
 [node name="Enemy" parent="." unique_id=956757650 instance=ExtResource("5_8kn8o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.121229, 2.2667859, -15.740736)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.121229, 2.2667859, -17.300247)
+script = ExtResource("8_60bkr")
