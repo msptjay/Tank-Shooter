@@ -13,7 +13,11 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyqiw"]
 albedo_color = Color(0.2901961, 1, 0.039215688, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_un37i"]
+size = Vector3(0.19573975, 1, 1)
+
 [node name="Player" type="CharacterBody3D" unique_id=546780480]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("1_hr86y")
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=88358956]
@@ -95,3 +99,7 @@ text = "Ammo :"
 [node name="AmmoTotalLabel" type="Label" parent="HudComponent/VBoxContainer" unique_id=1701148416]
 layout_mode = 2
 text = "Total Ammo :"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1522183451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.103491075, 0, -1.2005186)
+mesh = SubResource("BoxMesh_un37i")

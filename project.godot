@@ -281,6 +281,10 @@ WeaponSlot3={
 )]
 }
 
+[layer_names]
+
+3d_physics/layer_3="Camera"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

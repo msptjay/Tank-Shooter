@@ -9,8 +9,8 @@ public partial class Player : CharacterBody3D
 	private MovementState _CurrentState = MovementState.Idle;
 	private HudComponent Hud;
 
-	 [Export] 
-	 private float camera_Tilt = Mathf.DegToRad(75);
+	//  [Export] 
+	//  private float camera_Tilt = Mathf.DegToRad(75);
 
 	[ExportGroup("Movement")]
 	[Export]
@@ -169,6 +169,14 @@ public override void _Ready()
 		float forwardDirection = Input.GetAxis("Move_Forward","Move_Backward");
 		float walk_velocity = forwardDirection * _WalkSpeed;
 		Velocity = Transform.Basis.Z * walk_velocity;
+		if(Input.IsActionPressed("Move_Backward"))
+		{
+			_WalkSpeed = 5.0f;
+		}
+		else
+		{
+			_WalkSpeed = 10.0f;
+		}
 	}
 
 	private void HandleRunning()
@@ -185,6 +193,8 @@ public override void _Ready()
 	{
 		RotationDegrees = new Vector3(RotationDegrees.X, RotationDegrees.Y + 180.0f, RotationDegrees.Z);
 		_Flipped = true;
+		Velocity = Vector3.Zero;
+		GD.Print("Flipped!");
 
 	}
 

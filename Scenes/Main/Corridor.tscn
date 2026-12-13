@@ -2,11 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://1uqialc1lg8a" path="res://Scenes/Main/Player.tscn" id="1_1fbke"]
 [ext_resource type="Texture2D" uid="uid://75amx6elyp4e" path="res://Assets/Materials/kenney_prototype-textures/Vector/texture_13.svg" id="1_ffd6q"]
+[ext_resource type="PackedScene" uid="uid://dsy5ynjlcgkoe" path="res://Scenes/Main/RE_Camera.tscn" id="2_jeg4k"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kt8px"]
 albedo_texture = ExtResource("1_ffd6q")
 uv1_triplanar = true
 uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jeg4k"]
+size = Vector3(5.008301, 3.440796, 4.2614746)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nfwv7"]
+size = Vector3(5.8351135, 0.9927368, 8.333984)
 
 [node name="Game" type="Node3D" unique_id=1309208773]
 
@@ -60,3 +67,25 @@ material = SubResource("StandardMaterial3D_kt8px")
 
 [node name="Player" parent="." unique_id=546780480 instance=ExtResource("1_1fbke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6907706, 2.02076, 12.629957)
+collision_layer = 5
+collision_mask = 5
+
+[node name="Camera3D" parent="." unique_id=206745136 instance=ExtResource("2_jeg4k")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.3864183, 2.4843564, 12.807772)
+current = true
+Follow_Player = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Trigger" parent_id_path=PackedInt32Array(206745136, 1370731132) index="0" unique_id=520330459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.868772, -0.25372314, 13.955293)
+shape = SubResource("BoxShape3D_jeg4k")
+
+[node name="Camera3D2" parent="." unique_id=20651156 instance=ExtResource("2_jeg4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.06226, 2.1465077, 14.665695)
+Follow_Player = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D2/Trigger" parent_id_path=PackedInt32Array(20651156, 1370731132) index="0" unique_id=2000879451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.800777, 1.430543, 13.199117)
+shape = SubResource("BoxShape3D_nfwv7")
+
+[editable path="Camera3D"]
+[editable path="Camera3D2"]
