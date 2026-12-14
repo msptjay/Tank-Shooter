@@ -25,8 +25,8 @@ shadow_enabled = true
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=280509983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.309769, 0, 8.4653015)
-size = Vector3(22.153198, 1, 15.399536)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.309769, 0, 3.2458496)
+size = Vector3(22.153198, 1, 25.83844)
 material = SubResource("StandardMaterial3D_kt8px")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1829125788]
@@ -56,13 +56,13 @@ size = Vector3(2.329712, 2.523468, 0.9785156)
 material = SubResource("StandardMaterial3D_kt8px")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1163581453]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.254997, 2.7402334, 8.468279)
-size = Vector3(1.22995, 5.5372925, 15.458069)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.254997, 2.7402334, 6.0749836)
+size = Vector3(1.22995, 5.5372925, 20.24466)
 material = SubResource("StandardMaterial3D_kt8px")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=805246254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.137339, 3.018227, 5.542197)
-size = Vector3(1.22995, 5.0455017, 9.59671)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.137339, 3.018227, 2.9360037)
+size = Vector3(1.22995, 5.0455017, 14.809097)
 material = SubResource("StandardMaterial3D_kt8px")
 
 [node name="Player" parent="." unique_id=546780480 instance=ExtResource("1_1fbke")]
