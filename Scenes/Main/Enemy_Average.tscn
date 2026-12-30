@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bnegvn545bvye"]
 
-[ext_resource type="Script" uid="uid://bo41o8oidphj7" path="res://Scripts/Nodes/Enemy_Fat.cs" id="1_dm041"]
+[ext_resource type="Script" uid="uid://b6c3gj420jie5" path="res://Scripts/Nodes/Enemy.cs" id="1_dm041"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fn5od"]
 
