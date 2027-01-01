@@ -7,6 +7,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_vdtgm"]
 
 [node name="Bullet" type="Area3D" unique_id=670622435]
+collision_layer = 8
+collision_mask = 8
 script = ExtResource("1_vlxeq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2013757075]

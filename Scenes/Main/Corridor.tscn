@@ -15,6 +15,9 @@ size = Vector3(5.008301, 3.440796, 5.82312)
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfwv7"]
 size = Vector3(5.3513565, 0.9927368, 9.055176)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_nxanb"]
+size = Vector3(8.491211, 1, 6.923706)
+
 [node name="Game" type="Node3D" unique_id=1309208773]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=186313271]
@@ -86,5 +89,13 @@ Follow_Player = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.042656, 1.430543, 12.838521)
 shape = SubResource("BoxShape3D_nfwv7")
 
+[node name="Camera3D3" parent="." unique_id=845351643 instance=ExtResource("2_jeg4k")]
+transform = Transform3D(-0.9970981, 0, 0.07612757, 0, 1, 0, -0.07612757, 0, -0.9970981, 20.30579, 3.107441, -9.170122)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D3/Trigger" parent_id_path=PackedInt32Array(845351643, 1370731132) index="0" unique_id=61272398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.216722, 1.9285326, -6.099965)
+shape = SubResource("BoxShape3D_nxanb")
+
 [editable path="Camera3D"]
 [editable path="Camera3D2"]
+[editable path="Camera3D3"]

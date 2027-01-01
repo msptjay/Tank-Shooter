@@ -3,21 +3,37 @@ using System;
 
 public partial class Enemy : CharacterBody3D
 {
-	public const float Speed = 5.0f;
+	public const float Speed = 2.0f;
 	public float DetectionRange = 10.0f;
 	public float AttackRange = 5.0f;
 	public float AttackCooldown = 2.5f;
 	public bool canAttack;
 	public Player player;
 	public MeshInstance3D EnemyHat;
+	public Area3D EnemyArea;
 
 
 	public override void _Ready()
 	{
 		player = GetParent().GetNode<Player>("Player");
 		EnemyHat = GetNode<MeshInstance3D>("Hat");
+		
+		EnemyArea = GetNode<Area3D>("EnemyArea");
+		EnemyArea.BodyEntered += OnBodyEntered;
+		
 	}
 
+	
+	public void OnBodyEntered(Node3D body)
+	{	
+		GD.Print("Bullet Hit Enemy");
+		if (body is Bullet)
+		{
+			GD.Print("Bullet Hit Enemy");
+			QueueFree();
+		}
+	
+	}
 	public void EnemyAttack()
 	{
 		if (player != null)

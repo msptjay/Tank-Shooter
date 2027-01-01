@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b6c3gj420jie5" path="res://Scripts/Nodes/Enemy.cs" id="1_dm041"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fn5od"]
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rpqav"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyqiw"]
@@ -11,11 +9,14 @@ albedo_color = Color(1, 0, 0.039215688, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_qh7fr"]
 
-[node name="Enemy" type="CharacterBody3D" unique_id=546780480]
-script = ExtResource("1_dm041")
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fn5od"]
+radius = 0.6274414
+height = 2.006836
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=208472553]
-shape = SubResource("CapsuleShape3D_fn5od")
+[node name="Enemy" type="CharacterBody3D" unique_id=546780480]
+collision_layer = 11
+collision_mask = 11
+script = ExtResource("1_dm041")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=778162078]
 mesh = SubResource("CapsuleMesh_rpqav")
@@ -24,3 +25,12 @@ surface_material_override/0 = SubResource("StandardMaterial3D_kyqiw")
 [node name="Hat" type="MeshInstance3D" parent="." unique_id=488899466]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1.2726722, 0)
 mesh = SubResource("PrismMesh_qh7fr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=208472553]
+shape = SubResource("CapsuleShape3D_fn5od")
+
+[node name="EnemyArea" type="Area3D" parent="." unique_id=173410593]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyArea" unique_id=2068328826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0034179688, 0)
+shape = SubResource("CapsuleShape3D_fn5od")

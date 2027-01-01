@@ -12,6 +12,7 @@ public partial class Bullet : Area3D
 public override void _Ready()
 	{
 		timeLeft = bulletDuration;
+		this.BodyEntered += On_Bullet_body_entered;
 	}
 public override void _Process(double delta)
 	{
@@ -30,9 +31,14 @@ public override void _Process(double delta)
 
 public void On_Bullet_body_entered(Node3D body)
 	{
-		if (body is Player player)
+		if (body is Player)
 		{
 		   // player.TakeDamage(10);
+			QueueFree();
+		}
+		if (body is Enemy)
+		{
+			body.QueueFree();
 			QueueFree();
 		}
 	}
