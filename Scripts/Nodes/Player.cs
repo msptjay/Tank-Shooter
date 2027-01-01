@@ -14,11 +14,11 @@ public partial class Player : CharacterBody3D
 
 	[ExportGroup("Movement")]
 	[Export]
-	private float _TurnSpeed = 50.0f;
+	private float _TurnSpeed = 180.0f;
 	[Export]
-	private float _WalkSpeed = 10.0f;
+	private float _WalkSpeed = 80.0f;
 	[Export]
-	private float _RunSpeed = 20.0f;
+	private float _RunSpeed = 280.0f;
 	[ExportGroup("Player Stats")]
 	[Export]
 	private float _Stamina = 100.0f;
@@ -46,7 +46,7 @@ public partial class Player : CharacterBody3D
 	[Export]private bool _IsTurning;
 
 	[Export]private bool IsMoving;
-	[Export]private bool _Flipped = false;
+	[Export]private bool _IsQuickTurning;
 
 
 	public Marker3D gunSpawnPOS;
@@ -95,7 +95,7 @@ public override void _Ready()
 			
 			
              // if the above if statement is true, they will then do this if conditions are met.
-			if (Input.IsActionPressed("Move_Backward") && _CurrentState == MovementState.Walking && Input.IsActionPressed("Flip") && !_Flipped)
+			if (Input.IsActionPressed("Move_Backward") && _CurrentState == MovementState.Walking && Input.IsActionPressed("QuickTurn") && !_IsQuickTurning)
 			{
 				HandleFlip();
 			}
@@ -171,11 +171,11 @@ public override void _Ready()
 		Velocity = Transform.Basis.Z * walk_velocity;
 		if(Input.IsActionPressed("Move_Backward"))
 		{
-			_WalkSpeed = 5.0f;
+			_WalkSpeed = 40.0f;
 		}
 		else
 		{
-			_WalkSpeed = 10.0f;
+			_WalkSpeed = 80.0f;
 		}
 	}
 
@@ -192,7 +192,7 @@ public override void _Ready()
 	private void HandleFlip()
 	{
 		RotationDegrees = new Vector3(RotationDegrees.X, RotationDegrees.Y + 180.0f, RotationDegrees.Z);
-		_Flipped = true;
+		_IsQuickTurning = true;
 		Velocity = Vector3.Zero;
 		GD.Print("Flipped!");
 
@@ -243,12 +243,12 @@ public override void _Ready()
 		draining = false;
 
 
-		if(_Flipped)
+		if(_IsQuickTurning)
 		{
 			_flipCooldown -= (float)delta;
 			if (_flipCooldown <= 0)
 			{
-				_Flipped = false;
+				_IsQuickTurning = false;
 				_flipCooldown = 3.0f;
 				GD.Print("Flip ready!");
 			}
@@ -293,6 +293,13 @@ public override void _Ready()
 
         }
        MoveAndSlide();
+
+	//    if (Input.IsActionJustPressed("QuickTurn") && !_IsQuickTurning)
+	//    {
+	// 	_IsQuickTurning = true;
+	// 	HandleFlip();
+	//    }
+
       
 	  if (WeaponManager.CurrentWeapon != null)
 		switch (_CurrentAttackState)
